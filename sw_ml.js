@@ -1,18 +1,27 @@
 // Service worker for offline support.
-// Strategy: HTML -> network-first, scripts/.bin -> cache-first, everything
-// else -> network only.
+//
+// Strategy per request kind:
+//   same-origin navigation (HTML)      network-first, cached page as fallback
+//   same-origin app assets             cache-first: scripts, styles, workers,
+//                                      fonts, images and the compact data
+//                                      files (*.bin, *.gz) fetched by the
+//                                      decoder workers
+//   cross-origin glyph fonts (.pbf)    cache-first opaque: maplibre label
+//                                      glyphs stay available after a first
+//                                      online visit
+//   everything else (basemap tiles,    network only: rasters do not work
+//   WMS...)                            offline by design
 
-const CACHE_NAME = 'mapa-offline-v1.30';
+const CACHE_NAME = 'maps-ia-offline-v1.33';
 
 // Files that exist with a stable name in both dev and build. The hashed
-// bundles produced by Vite are not listed: they are served with long-term
-// caching by their immutable names, and the .bin data files are cached on
-// demand by the cache-first fetch handler below.
+// bundles produced by Vite are not listed here: they are cached on demand
+// by the cache-first fetch handler below (immutable names, safe to keep).
 const FILES_TO_CACHE = [
   './index.html',
   './main.html',
   './manifest.json',
-  './sw.js'
+  './sw_ml.js'
 ];
 
 self.addEventListener('install', (event) => {
@@ -33,8 +42,27 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  event.respondWith(handleRequest(event.request));
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  event.respondWith(handleRequest(request));
 });
+
+/**
+ * Same-origin resources worth keeping forever: everything the app loads
+ * as a document asset, the app's own bundles (by extension, so the
+ * page's cache warm-up fetches are stored too), and the compact data
+ * files fetched by the decoder workers.
+ */
+function isCacheableSameOrigin(request, pathname) {
+  if (request.destination === 'script'
+    || request.destination === 'style'
+    || request.destination === 'worker'
+    || request.destination === 'font'
+    || request.destination === 'image') {
+    return true;
+  }
+  return /\.(bin|gz|js|mjs|css|svg|png|json)$/.test(pathname);
+}
 
 async function handleRequest(request) {
   // HTML pages: network first, fall back to cache when offline.
@@ -42,14 +70,20 @@ async function handleRequest(request) {
     return htmlNetworkFirst(request);
   }
 
-  const pathname = new URL(request.url).pathname;
+  const url = new URL(request.url);
+  const sameOrigin = url.origin === self.location.origin;
 
-  // Scripts and compact data files: cache first.
-  if (request.destination === 'script' || pathname.endsWith('.bin')) {
+  if (sameOrigin && isCacheableSameOrigin(request, url.pathname)) {
     return cacheFirst(request);
   }
 
-  // Everything else: straight to the network.
+  // Label glyph ranges from the remote font server: opaque cache-first,
+  // so labels keep rendering after a first online visit.
+  if (!sameOrigin && url.pathname.endsWith('.pbf')) {
+    return cacheFirst(request);
+  }
+
+  // Basemap tiles, WMS/WMTS and the rest: straight to the network.
   return fetch(request);
 }
 
@@ -57,14 +91,14 @@ async function cacheFirst(request) {
   const cache = await caches.open(CACHE_NAME);
 
   const cached = await cache.match(request);
-  if (cached) {
-    console.log('get from cache:', request.url);
-    return cached;
-  }
+  if (cached) return cached;
 
   const response = await fetch(request);
-  if (response.ok && response.type === 'basic') {
-    console.log('caching:', request.url);
+  // Same-origin: only cache genuine (non-redirected, opaque-free) responses.
+  // Cross-origin glyph fonts come back opaque (status 0, ok false) and
+  // must be cached as-is for offline label rendering.
+  if (response.type === 'opaque'
+    || (response.ok && response.type === 'basic')) {
     await cache.put(request, response.clone());
   }
   return response;
