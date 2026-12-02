@@ -10,7 +10,7 @@ let tematico={
   montes_mup:'ESTADO',
   montes:'ESTADO',
   montes_recintos:'ESTADO,TIPO',
-  ocupaciones:'TIPO'
+  ocupaciones:'TIPO,GRUPO,SITUACION',
 };
 
 const HSL_S = 0.9; // Saturation (0-1)
