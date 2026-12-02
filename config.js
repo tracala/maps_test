@@ -378,7 +378,12 @@ if(murl.indexOf('?geoboundaries')>0){
 				{name:'concejos',min_zoom:3,max_zoom:LAYER_CHANGE,CLICK_TEMPLATE:
 					"<h3>${concejo}</h3><hr></hr><p>conceyu: <b>${conceyu}</b></p><p>Codigo INE: <b>${codigo_ine}</b></p><p>Longitud: <b>${shape_Leng}</b></p><p>Area: <b>${shape_Area}</b></p>"
 					,geometry_type:'Polygon',color:'0000AA',istopojson:true},
-				{name:'montes_mup',min_zoom:LAYER_CHANGE,max_zoom:24,
+				
+					{name:'ocupaciones',min_zoom:LAYER_CHANGE,max_zoom:24,
+					CLICK_TEMPLATE:"<p>OBJECTID: <b>${OBJECTID}</b></p><p>IDOCU: <b>${IDOCU}</b></p><p>DESCRIPTOR: <b>${DESCRIPTOR}</b></p><p>FIABILIDAD: <b>${FIABILIDAD}</b></p><p>FUENTE: <b>${FUENTE}</b></p><p>IDMONT: <b>${IDMONT}</b></p><p>EXPEDIENTE: <b>${EXPEDIENTE}</b></p><p>GRUPO: <b>${GRUPO}</b></p><p>SITUACION: <b>${SITUACION}</b></p><p>TIPO: <b>${TIPO}</b></p><p>TITULAR: <b>${TITULAR}</b></p><p>NOTAS: <b>${NOTAS}</b></p><p>X: <b>${X}</b></p><p>Y: <b>${Y}</b></p><p>ANCHOm: <b>${ANCHOm}</b></p><p>LARGOm: <b>${LARGOm}</b></p><p>perimetro: <b>${perimetro}</b></p><p>SUPERFhas: <b>${SUPERFhas}</b></p><p>idocup: <b>${idocup}</b></p><p>superficie: <b>${superficie}</b></p><p>IDOCU_1: <b>${IDOCU_1}</b></p><p>Seleccion: <b>${Seleccion}</b></p><p>Shape_Leng: <b>${Shape_Leng}</b></p><p>Shape_Area: <b>${Shape_Area}</b></p><p>poligono: <b>${poligono}</b></p><p>parcela: <b>${parcela}</b></p><p>recinto: <b>${recinto}</b></p>"
+					,geometry_type:'Polygon',color:'0000AA',istopojson:true},
+				
+					{name:'montes_mup',min_zoom:LAYER_CHANGE,max_zoom:24,
 					CLICK_TEMPLATE:'<h3><b>${NOMBRE}</b></h3><hr></hr><p>ESTADO: <b>${ESTADO}</b></p><p>OBJECTID: <b>${OBJECTID}</b></p><p>NCATALOGO: <b>${NCATALOGO}</b></p><p>CONCEJO: <b>${CONCEJO}</b></p><p>SUPERFICIE: <b>${SUPERFICIE}</b></p><p>PERIMETRO: <b>${PERIMETRO}</b></p><p>SC: <b>${SC}</b></p><p>IDMONT: <b>${IDMONT}</b></p>'+
 					'<p>DIFIERE_TO: <b>${DIFIERE_TO}</b></p><p>SHAPE_Leng: <b>${SHAPE_Leng}</b></p><p>SHAPE_Area: <b>${SHAPE_Area}</b></p><p>NNCATALOG: <b>${NNCATALOG}</b></p><p>Declarado_: <b>${Declarado_}</b></p><p>Titular: <b>${Titular}</b></p><p>Pertenenci: <b>${Pertenenci}</b></p>'+
 					'<p><a href="${Fotografia}" target="_blank">Foto</a></p>'+
