@@ -1,0 +1,1 @@
+function e(e){for(let t in e)e[t]===`null`&&(e[t]=``);return e}function t(t,n){if(!t||t.length===0){let e=``;for(let t in n)e+=`<p><b>${t}:</b> ${n[t]}</p>`;return e}let r=t;r.indexOf("${this.")<0&&(r=r.replace(/\$\{/g,"${this."));let i=e(n);return Function("return `"+r+"`;").call(i)}export{t};

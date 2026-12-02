@@ -1,0 +1,1 @@
+function e(e,t){let n=0;return function(...r){let i=Date.now();i-n>=t&&(e.apply(this,r),n=i)}}function t(e,t){let n;return function(...r){clearTimeout(n),n=setTimeout(()=>e.apply(this,r),t)}}function n(n,r,i){return i?e(n,r):t(n,r)}export{n as t};

@@ -12,7 +12,7 @@
 //   everything else (basemap tiles,    network only: rasters do not work
 //   WMS...)                            offline by design
 
-const CACHE_NAME = 'maps-ia-offline-v1.33';
+const CACHE_NAME = 'maps-ia-offline-v1.34';
 
 // Files that exist with a stable name in both dev and build. The hashed
 // bundles produced by Vite are not listed here: they are cached on demand
@@ -20,6 +20,12 @@ const CACHE_NAME = 'maps-ia-offline-v1.33';
 const FILES_TO_CACHE = [
   './index.html',
   './main.html',
+  './leaflet2.html',
+  './cesium.html',
+  './openlayers.html',
+  './gleo.html',
+  './maplibre_deckgl.html',
+  './maptalks.html',
   './manifest.json',
   './sw_ml.js'
 ];
