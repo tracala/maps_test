@@ -1,4 +1,4 @@
-del assets\* /Y
+del assets\*
 copy ..\maps_ia\dist\assets\* assets\ 
 copy ..\maps_ia\dist\index.html maplibre2.html
 copy ..\maps_ia\dist\manifest.json
