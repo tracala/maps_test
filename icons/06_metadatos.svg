@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="titulo" shape-rendering="geometricPrecision">
+<title id="titulo">Metadatos</title>
+<desc>Vectorización de la captura aportada, conservando el estilo circular verde y blanco acordado. La captura original limita el detalle recuperable.</desc>
+<circle cx="32" cy="32" r="30" fill="#506c2e" stroke="white" stroke-width="2"/>
+<g fill="none" stroke="white" stroke-width="1.3"><rect x="20" y="17" width="25" height="31"/><path d="M23 22h19 M23 29h19 M23 36h19 M23 43h19" stroke-width="2.6"/></g>
+</svg>

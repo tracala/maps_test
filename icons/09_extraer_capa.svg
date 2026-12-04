@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="titulo" shape-rendering="geometricPrecision">
+<title id="titulo">Extraer capa</title>
+<desc>Vectorización de la captura aportada, conservando el estilo circular verde y blanco acordado. La captura original limita el detalle recuperable.</desc>
+<circle cx="32" cy="32" r="30" fill="#506c2e" stroke="white" stroke-width="2"/>
+<path fill="white" fill-rule="evenodd" d="M19 36c-4 0-5-3-4-6 0-3 2-5 5-6 1-5 5-8 10-7 4-3 11 0 12 5 5 0 8 4 8 8 0 4-2 6-5 6H36v6h6L32 51 22 42h6v-6ZM22 29v4h4v-4z M30 29v4h4v-4z M38 29v4h4v-4z"/>
+</svg>

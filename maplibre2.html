@@ -6,18 +6,211 @@
 	<title>Visor Montes</title>
 
 	<link rel="manifest" href="./manifest.json">
-	<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+	<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 
-	<style>html,body{height:100%;margin:0}#map{height:100vh}</style>
-  <script type="module" crossorigin src="./assets/index-B9VAvNGL.js"></script>
+	<style>html,body{height:100%;margin:0}#map{height:calc(100vh - var(--altura-barra,20px))}#cabecera{z-index:10000;width:500px;max-width:calc(100% - 32px);height:auto;position:fixed;top:16px;left:4px}#herramientas{z-index:10000;flex-direction:column;gap:8px;display:flex;position:fixed;top:85px;left:34px}#herramientas button{cursor:pointer;background:0 0;border:none;width:30px;height:30px;padding:0}#herramientas img{width:100%;height:100%;display:block}#herramientas button:focus-visible{outline-offset:3px;border-radius:50%;outline:2px solid #506c2e}</style>
+  <script type="module" crossorigin src="./assets/index-C1blx0VD.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
-  <link rel="modulepreload" crossorigin href="./assets/offline-CzLBvVA_.js">
-  <link rel="modulepreload" crossorigin href="./assets/sceneStyles-7FOl8VlP.js">
+  <link rel="modulepreload" crossorigin href="./assets/offline-KQHKUbfj.js">
+  <link rel="modulepreload" crossorigin href="./assets/sceneStyles-C_-KJ4-w.js">
   <link rel="modulepreload" crossorigin href="./assets/template-t7IDB9RR.js">
   <link rel="modulepreload" crossorigin href="./assets/timing-ByNJxOqu.js">
   <link rel="stylesheet" crossorigin href="./assets/sceneStyles-qvkd0SPb.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-adOLQQdj.css">
 </head>
 <body>
-	<div id="map"></div>
+	<div id="map"></div>
+
+	<!-- CABECERA / LOGO -->
+	<img
+		id="cabecera"
+		src="icons/cabecera_montes_escudo_vector.svg"
+		alt="Visor de Montes del Principado de Asturias"
+	/>
+
+	<!-- BOTONES LATERALES IZQUIERDOS -->
+	<div id="herramientas">
+		<button type="button" id="boton-acercar" title="Acercar" aria-label="Acercar">
+			<img src="icons/icono_acercar.svg" alt="" />
+		</button>
+		<button type="button" id="boton-alejar" title="Alejar" aria-label="Alejar">
+			<img src="icons/icono_alejar.svg" alt="" />
+		</button>
+		<button type="button" id="boton-inicio" title="Vista inicial" aria-label="Vista inicial">
+			<img src="icons/icono_inicio.svg" alt="" />
+		</button>
+		<button type="button" id="boton-coordenadas" title="Mi ubicación" aria-label="Mi ubicación">
+			<img src="icons/icono_coordenadas.svg" alt="" />
+		</button>
+	</div>
+
+	<!-- BOTONES MENU SUPERIOR DERECHO -->
+	<nav id="menu-superior" aria-label="Controles superiores">
+		<button type="button" id="boton-capas" title="Capas" aria-label="Capas">
+			<img src="icons/superior_capas.svg" alt="" />
+		</button>
+		<button type="button" id="boton-mapa" title="Ortofoto" aria-label="Ortofoto">
+			<img src="icons/superior_mapa.svg" alt="" />
+		</button>
+		<button type="button" id="boton-cuadricula" title="Cuadrícula" aria-label="Cuadrícula">
+			<img src="icons/superior_cuadricula.svg" alt="" />
+		</button>
+		<button type="button" id="boton-usuario" title="Usuario" aria-label="Usuario">
+			<img src="icons/superior_usuario.svg" alt="" />
+		</button>
+		<button type="button" id="boton-visibilidad" title="Visibilidad" aria-label="Visibilidad">
+			<img id="icono-visibilidad" src="icons/superior_ojo_visible.svg" alt="" />
+		</button>
+	</nav>
+
+	<!-- LISTA DE CAPAS (se rellena desde main.js con las capas reales de la escena) -->
+	<section
+		id="panel-capas"
+		role="dialog"
+		aria-modal="false"
+		aria-labelledby="titulo-capas"
+		hidden
+	>
+		<header id="cabecera-panel-capas">
+			<h2 id="titulo-capas">Lista de capas</h2>
+			<button id="cerrar-capas" type="button" aria-label="Cerrar lista de capas">
+				×
+			</button>
+		</header>
+
+		<div class="barra-lista-capas">
+			<span>Capas</span>
+			<input
+				id="buscar-capas"
+				type="search"
+				placeholder="Buscar capa…"
+				aria-label="Buscar una capa"
+			/>
+		</div>
+
+		<div id="listado-capas"></div>
+
+		<!-- el listado de mapas base va dentro de la misma ventana -->
+		<div class="seccion-mapa-base">
+			<span>Mapa base</span>
+			<select id="seleccion-mapa-base" aria-label="Mapa base"></select>
+		</div>
+	</section>
+
+	<!-- OPCIONES DE CAPA (sin funcionalidad por ahora) -->
+	<div id="opciones-capa" role="group" aria-label="Opciones de la capa" hidden>
+		<button type="button" data-accion="acercar">Acercar a</button>
+		<button type="button" data-accion="transparencia">Transparencia</button>
+		<button type="button" data-accion="rango">
+			Definir el rango de visibilidad
+		</button>
+		<button type="button" data-accion="emergente" class="separador">
+			Deshabilitar elemento emergente
+		</button>
+		<button type="button" data-accion="subir" class="separador">
+			Mover hacia arriba
+		</button>
+		<button type="button" data-accion="bajar">Mover hacia abajo</button>
+		<button type="button" data-accion="descripcion" class="separador">
+			Descripción
+		</button>
+	</div>
+
+	<!-- GALERÍA DE MAPAS BASE (se rellena desde main.js con los mapas base reales;
+	     cada miniatura usa icons/mapas_base/<nombre>.png si existe) -->
+	<section
+		id="panel-mapas-base"
+		role="dialog"
+		aria-labelledby="titulo-mapas-base"
+		hidden
+	>
+		<header class="cabecera-mapas-base">
+			<h2 id="titulo-mapas-base">Galería de mapas base</h2>
+			<button
+				type="button"
+				id="cerrar-mapas-base"
+				aria-label="Cerrar galería de mapas base"
+			>×</button>
+		</header>
+
+		<div class="galeria-mapas-base"></div>
+	</section>
+
+	<!-- BOTONES MENU INFERIOR (solo estética; la funcionalidad va después) -->
+	<nav id="menu-inferior" aria-label="Herramientas del visor">
+		<!-- bandeja decorativa que se desplaza junto con los botones -->
+		<svg
+			id="fondo-menu"
+			viewBox="0 0 200 100"
+			preserveAspectRatio="none"
+			aria-hidden="true"
+		>
+			<path
+				d="M1 99
+      L5 15
+      Q6 1 13 1
+      H187
+      Q194 1 195 15
+      L199 99
+      Z"
+				fill="rgba(240, 240, 240, 0.7)"
+				stroke="#506c2e"
+				stroke-width="2"
+				vector-effect="non-scaling-stroke"
+			/>
+		</svg>
+
+		<button type="button" id="boton-favoritos" title="Favoritos" aria-label="Favoritos">
+			<img src="icons/01_favoritos.svg" alt="" width="64" height="64" />
+		</button>
+		<button type="button" id="boton-dibujar-medir" title="Dibujar y Medir" aria-label="Dibujar y Medir">
+			<img src="icons/02_dibujar_medir.svg" alt="" width="64" height="64" />
+		</button>
+		<button type="button" id="boton-anadir-datos" title="Añadir datos" aria-label="Añadir datos">
+			<img src="icons/03_anadir_datos.svg" alt="" width="64" height="64" />
+		</button>
+		<button type="button" id="boton-imprimir" title="Imprimir" aria-label="Imprimir">
+			<img src="icons/04_imprimir.svg" alt="" width="64" height="64" />
+		</button>
+		<button type="button" id="boton-buscadores" title="Buscadores" aria-label="Buscadores">
+			<img src="icons/05_buscadores.svg" alt="" width="64" height="64" />
+		</button>
+		<button type="button" id="boton-metadatos" title="Metadatos" aria-label="Metadatos">
+			<img src="icons/06_metadatos.svg" alt="" width="64" height="64" />
+		</button>
+		<button type="button" id="boton-wms" title="Servicio WMS" aria-label="Servicio WMS">
+			<img src="icons/07_servicio_wms.svg" alt="" width="64" height="64" />
+		</button>
+		<button type="button" id="boton-editar" title="Editar (área privada)" aria-label="Editar (área privada)">
+			<img src="icons/08_editar_privado.svg" alt="" width="64" height="64" />
+		</button>
+		<button type="button" id="boton-extraer-capa" title="Extraer capa" aria-label="Extraer capa">
+			<img src="icons/09_extraer_capa.svg" alt="" width="64" height="64" />
+		</button>
+	</nav>
+
+	<!-- BARRA INFERIOR Y FLECHA (panel ocultable) -->
+	<footer id="barra-inferior">
+		<button
+			id="alternar-menu-inferior"
+			type="button"
+			title="Ocultar menú inferior"
+			aria-label="Ocultar menú inferior"
+			aria-controls="menu-inferior"
+			aria-expanded="true"
+		>
+			<svg viewBox="0 0 24 24" aria-hidden="true">
+				<path
+					d="m6 9 6 6 6-6"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2.5"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				/>
+			</svg>
+		</button>
+	</footer>
+
 </body>
 </html>

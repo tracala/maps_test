@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="titulo" shape-rendering="geometricPrecision">
+  <title id="titulo">Visible</title>
+  <circle cx="32" cy="32" r="30" fill="#506c2e" stroke="white" stroke-width="2"/>
+  <g fill="white"><path fill-rule="evenodd" d="M11 32c5-9 12-14 21-14s16 5 21 14c-5 9-12 14-21 14s-16-5-21-14ZM32 22a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z"/><circle cx="32" cy="32" r="5"/></g>
+</svg>

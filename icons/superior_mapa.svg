@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="titulo" shape-rendering="geometricPrecision">
+  <title id="titulo">Mapa</title>
+  <circle cx="32" cy="32" r="30" fill="#506c2e" stroke="white" stroke-width="2"/>
+  <!-- Líneas conectadas entre sí y con el marco. -->
+  <g fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="18" y="20" width="28" height="26" rx="2.5" stroke-width="2"/>
+    <path d="M18 24 27 30 34 24 46 32 M18 42 28 32 36 38 46 28 M18 33 24 36 M27 30 28 32 M36 38 29 46" stroke-width="1.8"/>
+  </g>
+  <!-- Círculo superior derecho, como en la referencia. -->
+  <circle cx="42" cy="19" r="6.5" fill="#506c2e" stroke="#506c2e" stroke-width="4"/>
+  <g fill="none" stroke="white">
+    <circle cx="42" cy="19" r="6.5" stroke-width="1.8"/>
+    <circle cx="42" cy="19" r="3.8" stroke-width="1.1"/>
+    <path d="M42 15.2v7.6 M38.2 19h7.6" stroke-width=".8"/>
+  </g>
+</svg>

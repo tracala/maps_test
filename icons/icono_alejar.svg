@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" role="img" aria-labelledby="titulo" shape-rendering="geometricPrecision">
+  <title id="titulo">Alejar</title>
+  <circle cx="20" cy="20" r="18.5" fill="#ffffff" stroke="#506c2e" stroke-width="2"/>
+  <rect x="10" y="18" width="20" height="4" fill="#506c2e"/>
+</svg>

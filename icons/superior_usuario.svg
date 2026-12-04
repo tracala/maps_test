@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="titulo" shape-rendering="geometricPrecision">
+  <title id="titulo">Usuario</title>
+  <circle cx="32" cy="32" r="30" fill="#506c2e" stroke="white" stroke-width="2"/>
+  <g fill="white"><circle cx="32" cy="24" r="7"/><path d="M18 45v-3c0-7 6-10 14-10s14 3 14 10v3z"/></g>
+</svg>
